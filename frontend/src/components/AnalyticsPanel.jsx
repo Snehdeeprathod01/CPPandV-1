@@ -117,7 +117,7 @@ function TrendChart({ data }) {
             <div className="chart-header">
                 <div>
                     <div className="chart-title">📈 Crime Trend</div>
-                    <div className="chart-subtitle">Daily incident count (30 days)</div>
+                    <div className="chart-subtitle">Daily incident count (90 days)</div>
                 </div>
             </div>
             <div className="chart-canvas-wrapper">
@@ -186,7 +186,7 @@ function CategoryChart({ data }) {
             <div className="chart-header">
                 <div>
                     <div className="chart-title">🎯 Crime Distribution</div>
-                    <div className="chart-subtitle">By category (30 days)</div>
+                    <div className="chart-subtitle">By category (90 days)</div>
                 </div>
             </div>
             <div className="chart-canvas-wrapper">
@@ -198,7 +198,7 @@ function CategoryChart({ data }) {
 
 // ── Hourly Bar Chart ──
 function HourlyChart({ data }) {
-    if (!data || data.length === 0) {
+    if (!data || data.length === 0 || data.every(d => d.count === 0)) {
         return <EmptyState text="No hourly data available" />;
     }
 

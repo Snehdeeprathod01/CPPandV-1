@@ -11,6 +11,7 @@ import random
 import uuid
 from datetime import datetime, timedelta
 from motor.motor_asyncio import AsyncIOMotorClient
+from app.models.prediction_model import prediction_model
 
 # ── Configuration ────────────────────────────────────────────────────
 MONGODB_URL = "mongodb://localhost:27017"
@@ -235,6 +236,19 @@ async def seed():
     print("\n[STATS] Sector Distribution:")
     for s in sectors:
         print(f"   {s['_id']:15s}: {s['count']}")
+
+    print("\n[GENERATE] Generating 6 synthetic risk zones...")
+    predictions = prediction_model._synthetic_predictions(CENTER_LNG, CENTER_LAT, SPREAD, 0.01, 24)
+    top_6 = predictions[:6]
+    for p in top_6:
+        p["created_at"] = datetime.utcnow()
+        if isinstance(p["valid_from"], str):
+            p["valid_from"] = datetime.fromisoformat(p["valid_from"].replace("Z", "+00:00"))
+        if isinstance(p["valid_until"], str):
+            p["valid_until"] = datetime.fromisoformat(p["valid_until"].replace("Z", "+00:00"))
+    if top_6:
+        await db.predictions.insert_many(top_6)
+    print(f"[SUCCESS] Seeded {len(top_6)} risk zones")
 
     client.close()
     print("\n[DONE] Seed complete!")

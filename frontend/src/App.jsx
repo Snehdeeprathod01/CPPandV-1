@@ -49,7 +49,7 @@ export default function App() {
     // ── Data Fetching ──
     const fetchDashboardData = useCallback(async () => {
         try {
-            const analyticsParams = { days: 30 };
+            const analyticsParams = { days: 90 };
             if (filters.sector) analyticsParams.sector = filters.sector;
 
             const [statsData, sectorsData, analyticsData] = await Promise.all([
